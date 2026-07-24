@@ -1,0 +1,32 @@
+RewriteEngine On
+
+# Default Latvian locale
+RewriteRule ^$ /lv/ [R=301,L]
+
+# Legacy GeoTerm Latvian URLs
+RewriteRule ^lv/geotermala-apkure/?$ /lv/pakalpojumi/geotermala-apkure/ [R=301,L,NE]
+RewriteRule ^lv/urbsana-geotermalas-apkures-ierikosanai/?$ /lv/pakalpojumi/geotermalo-zondu-urbsana/ [R=301,L,NE]
+RewriteRule ^lv/santehniska-inzenierija-un-dzilurbumu-aprikosana/?$ /lv/pakalpojumi/dzilurbumu-aprikosana/ [R=301,L,NE]
+RewriteRule ^lv/udens-spices/?$ /lv/pakalpojumi/udens-spices/ [R=301,L,NE]
+RewriteRule ^lv/siltumsukni/?$ /lv/pakalpojumi/siltumsukni/ [R=301,L,NE]
+RewriteRule ^lv/galerija/?$ /lv/projekti/ [R=301,L,NE]
+
+# Legacy GeoTerm Russian URLs
+RewriteRule ^geotermalnoe-otoplenie/?$ /ru/uslugi/geotermalnoe-otoplenie/ [R=301,L,NE]
+RewriteRule ^burenie-pod-geotermalnoe-otoplenie/?$ /ru/uslugi/burenie-pod-geotermalnye-zondy/ [R=301,L,NE]
+RewriteRule ^obustrojstvo-skvagin/?$ /ru/uslugi/obustroystvo-skvazhin/ [R=301,L,NE]
+RewriteRule ^spitsy-dlya-vody/?$ /ru/uslugi/vodyanye-igly/ [R=301,L,NE]
+RewriteRule ^teplovie-nasosi/?$ /ru/uslugi/teplovye-nasosy/ [R=301,L,NE]
+RewriteRule ^galereya/?$ /ru/proekty/ [R=301,L,NE]
+RewriteRule ^o-nas/?$ /ru/o-kompanii/ [R=301,L,NE]
+RewriteRule ^contact-us/?$ /ru/kontakty/ [R=301,L,NE]
+
+# Long-lived cache for versioned Next.js assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/avif "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+</IfModule>

@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GEOLOGS.LV
 
-## Getting Started
+Первый этап единого сайта геологии, водяных скважин и геотермальных систем.
 
-First, run the development server:
+## Запуск
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Откройте `http://localhost:3000/lv/`. Проверки:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build
+npx prettier --check .
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+`next.config.ts` использует `output: "export"`. После `npm run build` статический сайт находится
+в `out/` и не требует Node.js.
 
-## Learn More
+## Контент
 
-To learn more about Next.js, take a look at the following resources:
+- языки и контент: `src/content/index.ts`;
+- типы CMS-совместимой модели: `src/types/content.ts`;
+- аудит и миграция: `AUDIT_ARCHITECTURE.md`;
+- файлы для фотоблоков находятся в `public/images/slots/`; точные имена подписаны на сайте и
+  перечислены в `public/images/slots/README.md`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Добавление языка
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Добавьте код в `locales`, полную запись `SiteContent`, локализованные пути и варианты в sitemap.
+Все переключатели строятся по стабильному ключу страницы, поэтому язык меняется без потери
+текущего раздела.
 
-## Deploy on Vercel
+### Добавление услуги
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Добавьте запись `Service` во все локали. Для SEO-страницы добавьте стабильный route key,
+локализованные slug в `paths`, статические параметры и компонент страницы.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Добавление проекта
+
+Добавьте `Project` во все локали и реальные изображения в `public/images/slots/`. Перед
+публикацией замените статус проверки, добавьте разрешённую точность местоположения и alt-тексты.
+
+### Контакты
+
+Телефон `+371 23 372 222` и бренд GEOLOGS.LV подтверждены владельцем. Email взят из обоих
+исходных сайтов. Точный адрес офиса и часы работы остаются помеченными для уточнения, поскольку
+старые сайты содержат разные адреса.
+
+## Формы, CRM и аналитика
+
+Укажите публичный URL внешнего обработчика:
+
+```bash
+NEXT_PUBLIC_FORM_ENDPOINT=https://example.com/forms/geo
+```
+
+Он должен повторно валидировать поля, проверять honeypot/rate limit, безопасно обрабатывать
+файлы и отправлять данные в email/CRM. Клиент отправляет событие `geo:lead`; адаптер аналитики
+может подписаться на него после получения согласия. Без endpoint форма работает в
+демонстрационном режиме и сообщает об этом пользователю.
+
+## cPanel
+
+1. Выполните `npm run build`.
+2. Загрузите содержимое `out/` в `public_html`.
+3. Включите HTTPS, gzip/brotli и длительный cache-control для `/_next/static/`.
+4. Добавьте в `.htaccess` 301 с `/` на `/lv/` и постраничные правила из
+   `AUDIT_ARCHITECTURE.md`. Meta-refresh в корневом HTML — только статический fallback.
+5. Примените редиректы geoterm.lv на соответствующие URL основного домена.
+6. После запуска отправьте sitemap в Search Console и контролируйте 404/цепочки редиректов.
+
+Пример корневого правила Apache:
+
+```apache
+RewriteEngine On
+RewriteRule ^$ /lv/ [R=301,L]
+```
