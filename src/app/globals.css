@@ -323,9 +323,9 @@ textarea {
 .photo-placeholder__image.is-loaded {
   opacity: 1;
 }
-.photo-placeholder.is-image-loaded > svg,
-.photo-placeholder.is-image-loaded > strong,
-.photo-placeholder.is-image-loaded > span {
+.photo-placeholder.is-fallback-hidden > svg,
+.photo-placeholder.is-fallback-hidden > strong,
+.photo-placeholder.is-fallback-hidden > span {
   opacity: 0;
   visibility: hidden;
 }
