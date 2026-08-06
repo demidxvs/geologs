@@ -4,27 +4,27 @@
   "buildCommand": "npm run build",
   "redirects": [
     {
-      "source": "/lv/udens-spices/:path*",
+      "source": "/lv/udens-spices/",
       "destination": "/lv/pakalpojumi/",
       "permanent": true
     },
     {
-      "source": "/lv/pakalpojumi/udens-spices/:path*",
+      "source": "/lv/pakalpojumi/udens-spices/",
       "destination": "/lv/pakalpojumi/",
       "permanent": true
     },
     {
-      "source": "/spitsy-dlya-vody/:path*",
+      "source": "/spitsy-dlya-vody/",
       "destination": "/ru/uslugi/",
       "permanent": true
     },
     {
-      "source": "/ru/uslugi/vodyanye-igly/:path*",
+      "source": "/ru/uslugi/vodyanye-igly/",
       "destination": "/ru/uslugi/",
       "permanent": true
     },
     {
-      "source": "/en/services/shallow-driven-wells/:path*",
+      "source": "/en/services/shallow-driven-wells/",
       "destination": "/en/services/",
       "permanent": true
     }
