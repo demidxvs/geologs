@@ -318,7 +318,6 @@ textarea {
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  transition: opacity 180ms ease;
 }
 .photo-placeholder__image.is-loaded {
   opacity: 1;

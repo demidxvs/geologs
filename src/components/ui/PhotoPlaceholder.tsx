@@ -19,7 +19,7 @@ export function PhotoPlaceholder({
 }) {
   const [status, setStatus] = useState<ImageStatus>("loading");
   const loaded = status === "loaded";
-  const hideFallback = loaded || (priority && status === "loading");
+  const hideFallback = status !== "error";
 
   return (
     <div className={`photo-placeholder${hideFallback ? " is-fallback-hidden" : ""} ${className}`}>
