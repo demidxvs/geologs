@@ -128,6 +128,7 @@ textarea {
 }
 .logo__mark i {
   display: block;
+  width: 20px;
   height: 5px;
   background: var(--energy);
   transform: skew(-28deg);
@@ -138,7 +139,7 @@ textarea {
   background: var(--water);
 }
 .logo__mark i:nth-child(3) {
-  width: 20px;
+  width: 35px;
   background: var(--earth);
 }
 .logo strong {
