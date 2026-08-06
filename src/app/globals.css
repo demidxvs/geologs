@@ -1626,27 +1626,63 @@ textarea {
   left: 20px;
   bottom: 20px;
   z-index: 60;
-  width: min(460px, calc(100% - 40px));
-  padding: 18px;
+  width: min(610px, calc(100% - 40px));
+  padding: 22px;
+  border-radius: 8px;
   background: white;
   border: 1px solid var(--line);
   box-shadow: 0 10px 35px rgba(16, 42, 47, 0.18);
   display: flex;
-  gap: 18px;
-  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+}
+.cookie__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.cookie__head > svg {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  color: #168b75;
+}
+.cookie__copy h2 {
+  margin: 0 0 7px;
+  color: var(--ink);
+  font-size: 17px;
 }
 .cookie p {
   margin: 0;
   color: var(--muted);
-  font-size: 12px;
-  line-height: 1.5;
+  font-size: 13px;
+  line-height: 1.55;
 }
-.cookie button {
+.cookie__copy a {
+  display: inline-block;
+  margin-top: 8px;
+  color: #147964;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.cookie__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.cookie__actions button {
   min-height: 40px;
   padding: 0 15px;
-  border: 0;
+  border: 1px solid var(--ink);
   background: var(--ink);
   color: white;
+  cursor: pointer;
+  font-weight: 700;
+}
+.cookie__actions .cookie__essential {
+  background: white;
+  color: var(--ink);
 }
 .redirect-page {
   min-height: 100vh;
@@ -1958,8 +1994,13 @@ textarea {
     bottom: 14px;
     left: 14px;
     width: calc(100% - 28px);
-    flex-direction: column;
-    align-items: stretch;
+    padding: 18px;
+  }
+  .cookie__actions {
+    flex-direction: column-reverse;
+  }
+  .cookie__actions button {
+    width: 100%;
   }
 }
 
