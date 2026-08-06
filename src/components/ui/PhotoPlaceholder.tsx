@@ -4,8 +4,6 @@ import { Camera } from "lucide-react";
 import Image from "next/image";
 import { useState } from "react";
 
-type ImageStatus = "loading" | "loaded" | "error";
-
 export function PhotoPlaceholder({
   label,
   filename,
@@ -17,14 +15,14 @@ export function PhotoPlaceholder({
   priority?: boolean;
   className?: string;
 }) {
-  const [status, setStatus] = useState<ImageStatus>("loading");
-  const loaded = status === "loaded";
-  const hideFallback = status !== "error";
+  const [hasError, setHasError] = useState(false);
 
   return (
-    <div className={`photo-placeholder${hideFallback ? " is-fallback-hidden" : ""} ${className}`}>
+    <div
+      className={`photo-placeholder${hasError ? " is-image-error" : " is-fallback-hidden"} ${className}`}
+    >
       <Image
-        className={`photo-placeholder__image${loaded ? " is-loaded" : ""}`}
+        className="photo-placeholder__image"
         src={`/images/slots/${filename}`}
         alt={label}
         fill
@@ -32,8 +30,7 @@ export function PhotoPlaceholder({
         unoptimized
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : undefined}
-        onLoad={() => setStatus("loaded")}
-        onError={() => setStatus("error")}
+        onError={() => setHasError(true)}
       />
       <Camera aria-hidden="true" />
       <strong>{filename}</strong>

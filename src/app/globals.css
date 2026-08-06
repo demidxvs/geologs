@@ -317,10 +317,10 @@ textarea {
   z-index: 0;
   object-fit: cover;
   object-position: center;
-  opacity: 0;
-}
-.photo-placeholder__image.is-loaded {
   opacity: 1;
+}
+.photo-placeholder.is-image-error .photo-placeholder__image {
+  opacity: 0;
 }
 .photo-placeholder.is-fallback-hidden > svg,
 .photo-placeholder.is-fallback-hidden > strong,
@@ -552,10 +552,12 @@ textarea {
   border: 1px solid var(--line);
 }
 .direction-card {
-  min-height: 385px;
+  min-height: 430px;
   position: relative;
   padding: 42px;
   background: white;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 .direction-card::after {
@@ -576,9 +578,10 @@ textarea {
   font-size: 12px;
 }
 .direction-card > svg {
+  flex: 0 0 auto;
   width: 40px;
   height: 40px;
-  margin-bottom: 70px;
+  margin-bottom: 64px;
   color: var(--earth);
 }
 .direction-card--water > svg {
@@ -590,6 +593,7 @@ textarea {
 .direction-card h3 {
   margin: 0 0 14px;
   font-size: 25px;
+  line-height: 1.2;
 }
 .direction-card p,
 .service-card p {
@@ -607,9 +611,11 @@ textarea {
   font-weight: 750;
 }
 .direction-card a {
-  position: absolute;
-  left: 42px;
-  bottom: 38px;
+  position: relative;
+  z-index: 1;
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 22px;
 }
 .service-grid {
   display: grid;
