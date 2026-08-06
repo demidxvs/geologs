@@ -11,6 +11,7 @@ import {
   MapPin,
   Mountain,
   Phone,
+  Recycle,
   Settings2,
 } from "lucide-react";
 import { QuoteForm } from "@/src/components/forms/QuoteForm";
@@ -53,20 +54,34 @@ function InnerHero({
 export function ServicesPage({ c }: { c: SiteContent }) {
   const titles =
     c.locale === "lv"
-      ? ["Ģeoloģija un izpēte", "Ūdensapgāde un urbumi", "Ģeotermālā apkure un enerģija", "Apūdeņošana"]
+      ? [
+          "Ģeoloģija un izpēte",
+          "Ūdensapgāde un urbumi",
+          "Kanalizācija un notekūdeņu attīrīšana",
+          "Ģeotermālā apkure un enerģija",
+          "Apūdeņošana",
+        ]
       : c.locale === "ru"
         ? [
             "Геология и изыскания",
             "Водоснабжение и скважины",
+            "Канализация и очистка стоков",
             "Геотермальное отопление и энергия",
             "Системы полива",
           ]
-        : ["Geology and investigation", "Water supply and wells", "Geothermal energy", "Irrigation"];
+        : [
+            "Geology and investigation",
+            "Water supply and wells",
+            "Sewerage and wastewater treatment",
+            "Geothermal energy",
+            "Irrigation",
+          ];
   const grouped = [
     [c.services[0]],
-    [c.services[1], c.services[2], c.services[3]],
-    [c.services[4], c.services[6], c.services[7]],
-    [c.services[5]],
+    [c.services[1], c.services[2]],
+    [c.services[3], c.services[4]],
+    [c.services[5], c.services[7], c.services[8]],
+    [c.services[6]],
   ];
   return (
     <>
@@ -88,7 +103,17 @@ export function ServicesPage({ c }: { c: SiteContent }) {
             <article key={titles[i]} className={`category category--${i}`}>
               <div className="category__head">
                 <span>0{i + 1}</span>
-                {i === 0 ? <Mountain /> : i === 1 ? <Droplets /> : <Leaf />}
+                {i === 0 ? (
+                  <Mountain />
+                ) : i === 1 ? (
+                  <Droplets />
+                ) : i === 2 ? (
+                  <Recycle />
+                ) : i === 3 ? (
+                  <Leaf />
+                ) : (
+                  <Settings2 />
+                )}
                 <h2>{titles[i]}</h2>
               </div>
               <div>
@@ -426,17 +451,17 @@ export function CostsPage({ c }: { c: SiteContent }) {
 export function FAQPage({ c }: { c: SiteContent }) {
   const title =
     c.locale === "lv"
-      ? "Atbildes par izpēti, urbumiem un apkuri"
+      ? "Atbildes par izpēti, urbumiem, kanalizāciju un apkuri"
       : c.locale === "ru"
-        ? "Ответы об изысканиях, скважинах и отоплении"
-        : "Answers about investigation, wells and heating";
+        ? "Ответы об изысканиях, скважинах, канализации и отоплении"
+        : "Answers about investigation, wells, sewerage and heating";
   const extraItems =
     c.locale === "lv"
       ? [
           {
-            question: "Kad ūdens spice ir piemērots risinājums?",
+            question: "Kad izvēlēties bioloģisko septiķi?",
             answer:
-              "Tikai vietās, kur to pieļauj grunts uzbūve, gruntsūdens līmenis un plānotais ūdens patēriņš. Iespējas jāizvērtē konkrētajā objektā.",
+              "Ja objektam nav pieejama centralizētā kanalizācija un nepieciešama visu sadzīves notekūdeņu attīrīšana. Iekārtas jaudu un novadīšanas veidu izvēlas pēc slodzes un objekta apstākļiem.",
           },
           {
             question: "Ko ietver dziļurbuma aprīkošana?",
@@ -457,9 +482,9 @@ export function FAQPage({ c }: { c: SiteContent }) {
       : c.locale === "ru"
         ? [
             {
-              question: "Когда подходит водяная игла?",
+              question: "Когда стоит выбрать биологический септик?",
               answer:
-                "Только там, где это допускают грунты, уровень грунтовых вод и планируемый расход. Возможность оценивается для конкретного участка.",
+                "Когда к объекту нельзя подключить центральную канализацию и требуется очистка всех бытовых стоков. Производительность и способ отвода воды выбирают по нагрузке и условиям участка.",
             },
             {
               question: "Что входит в обустройство скважины?",
@@ -479,9 +504,9 @@ export function FAQPage({ c }: { c: SiteContent }) {
           ]
         : [
             {
-              question: "When is a shallow driven well suitable?",
+              question: "When should a biological septic system be considered?",
               answer:
-                "Only where ground conditions, groundwater level and expected demand permit. Suitability is assessed for the individual site.",
+                "Where no public sewer is available and all domestic wastewater requires treatment. Unit capacity and discharge method follow the expected load and site conditions.",
             },
             {
               question: "What can well completion include?",

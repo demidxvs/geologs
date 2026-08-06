@@ -1,5 +1,32 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "npm run build"
+  "buildCommand": "npm run build",
+  "redirects": [
+    {
+      "source": "/lv/udens-spices/:path*",
+      "destination": "/lv/pakalpojumi/",
+      "permanent": true
+    },
+    {
+      "source": "/lv/pakalpojumi/udens-spices/:path*",
+      "destination": "/lv/pakalpojumi/",
+      "permanent": true
+    },
+    {
+      "source": "/spitsy-dlya-vody/:path*",
+      "destination": "/ru/uslugi/",
+      "permanent": true
+    },
+    {
+      "source": "/ru/uslugi/vodyanye-igly/:path*",
+      "destination": "/ru/uslugi/",
+      "permanent": true
+    },
+    {
+      "source": "/en/services/shallow-driven-wells/:path*",
+      "destination": "/en/services/",
+      "permanent": true
+    }
+  ]
 }

@@ -546,7 +546,7 @@ textarea {
 }
 .direction-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 1px;
   background: var(--line);
   border: 1px solid var(--line);
@@ -1017,6 +1017,12 @@ textarea {
 }
 .category--2 .category__head {
   background: #176c5c;
+}
+.category--3 .category__head {
+  background: #143b38;
+}
+.category--4 .category__head {
+  background: #6b5940;
 }
 .category__head > span {
   position: absolute;
@@ -1763,6 +1769,9 @@ textarea {
     gap: 55px;
   }
   .service-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .direction-grid {
     grid-template-columns: repeat(2, 1fr);
   }
   .horizontal-process {

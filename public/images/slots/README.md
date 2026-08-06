@@ -15,7 +15,8 @@ Service filenames use the service ID:
 - `service-geo-hero.png`, `service-geo-01.png`, `service-geo-02.png`
 - `service-water-hero.png`, `service-water-01.png`, `service-water-02.png`
 - `service-pump-hero.png`, `service-pump-01.png`, `service-pump-02.png`
-- `service-spice-hero.png`, `service-spice-01.png`, `service-spice-02.png`
+- `service-septic-hero.png`, `service-septic-01.png`, `service-septic-02.png`
+- `service-sewerage-hero.png`, `service-sewerage-01.png`, `service-sewerage-02.png`
 - `service-thermal-hero.png`, `service-thermal-01.png`, `service-thermal-02.png`
 - `service-irrigation-hero.png`, `service-irrigation-01.png`, `service-irrigation-02.png`
 - `service-geothermal-drilling-hero.png`, `service-geothermal-drilling-01.png`,

@@ -93,7 +93,8 @@
 │   ├── inzeniergeologiska-izpete
 │   ├── udens-urbumi
 │   ├── dzilurbumu-aprikosana
-│   ├── udens-spices
+│   ├── biologiskie-septiki
+│   ├── kanalizacijas-sistemas
 │   ├── geotermala-apkure
 │   ├── geotermalo-zondu-urbsana
 │   └── siltumsukni
@@ -141,7 +142,7 @@
 | `/lv/geotermala-apkure/`                                | `/lv/pakalpojumi/geotermala-apkure/`        | 301                          |
 | `/lv/santehniska-inzenierija-un-dzilurbumu-aprikosana/` | `/lv/pakalpojumi/dzilurbumu-aprikosana/`    | 301                          |
 | `/lv/urbsana-geotermalas-apkures-ierikosanai/`          | `/lv/pakalpojumi/geotermalo-zondu-urbsana/` | 301                          |
-| `/lv/udens-spices/`                                     | `/lv/pakalpojumi/udens-spices/`             | 301                          |
+| `/lv/udens-spices/`                                     | `/lv/pakalpojumi/`                          | 301                          |
 | `/lv/siltumsukni/`                                      | `/lv/pakalpojumi/siltumsukni/`              | 301                          |
 | `/lv/galerija/`                                         | `/lv/projekti/`                             | 301                          |
 | `/lv/kontakti/`                                         | `/lv/kontakti/`                             | 301                          |

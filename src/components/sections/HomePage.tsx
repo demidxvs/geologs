@@ -11,10 +11,12 @@ import {
   Mountain,
   Pickaxe,
   PhoneCall,
+  Recycle,
   Search,
   ShieldCheck,
   ThermometerSun,
   Wrench,
+  Waves,
 } from "lucide-react";
 import type { SiteContent } from "@/src/types/content";
 import { geothermalHref, localizedHref, serviceHref } from "@/src/lib/i18n";
@@ -22,7 +24,7 @@ import { FAQAccordion } from "@/src/components/ui/FAQAccordion";
 import { ProjectGrid } from "@/src/components/sections/ProjectGrid";
 import { PhotoPlaceholder } from "@/src/components/ui/PhotoPlaceholder";
 
-const serviceIcons = [Search, Droplets, Gauge, Wrench, Leaf, Mountain, Pickaxe, ThermometerSun];
+const serviceIcons = [Search, Droplets, Gauge, Recycle, Waves, ThermometerSun, Leaf, Pickaxe, Wrench];
 
 export function HomePage({ c }: { c: SiteContent }) {
   return (
@@ -126,9 +128,25 @@ export function HomePage({ c }: { c: SiteContent }) {
             </article>
             <article className="direction-card direction-card--energy">
               <span>03</span>
+              <Recycle />
+              <h3>
+                {c.locale === "lv"
+                  ? "Kanalizācija un septiķi"
+                  : c.locale === "ru"
+                    ? "Канализация и септики"
+                    : "Sewerage and septic systems"}
+              </h3>
+              <p>{c.services[3].summary}</p>
+              <Link href={serviceHref(c.locale, "septic")}>
+                {c.common.learnMore}
+                <ArrowRight />
+              </Link>
+            </article>
+            <article className="direction-card direction-card--energy">
+              <span>04</span>
               <Leaf />
               <h3>{c.nav.geothermal}</h3>
-              <p>{c.services[4].summary}</p>
+              <p>{c.services[5].summary}</p>
               <Link href={geothermalHref(c.locale)}>
                 {c.common.learnMore}
                 <ArrowRight />

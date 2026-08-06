@@ -62,10 +62,16 @@ export function Header({ c, route }: { c: SiteContent; route: string }) {
                 <strong>{c.nav.water}</strong>
                 <p>{c.services[1].summary}</p>
               </Link>
-              <Link href={geothermalHref(c.locale)} className="mega-menu__featured">
+              <Link href={serviceHref(c.locale, "septic")} className="mega-menu__featured">
                 <span className="mega-menu__label">03</span>
-                <strong>{c.nav.geothermal}</strong>
-                <p>{c.services[4].summary}</p>
+                <strong>
+                  {c.locale === "lv"
+                    ? "Kanalizācija un septiķi"
+                    : c.locale === "ru"
+                      ? "Канализация и септики"
+                      : "Sewerage and septic systems"}
+                </strong>
+                <p>{c.services[3].summary}</p>
               </Link>
             </div>
           </div>

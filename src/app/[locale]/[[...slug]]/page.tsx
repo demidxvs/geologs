@@ -95,10 +95,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           : "Understand the factors affecting investigation, drilling, completion and geothermal system costs.",
     faq:
       c.locale === "lv"
-        ? "Atbildes uz jautājumiem par ģeoloģisko izpēti, ūdens urbumiem, siltumsūkņiem un izmaksām."
+        ? "Atbildes uz jautājumiem par ģeoloģisko izpēti, ūdens urbumiem, kanalizāciju, bioloģiskajiem septiķiem, siltumsūkņiem un izmaksām."
         : c.locale === "ru"
-          ? "Ответы на вопросы об изысканиях, водяных скважинах, тепловых насосах и стоимости."
-          : "Answers about ground investigation, water wells, heat pumps and project costs.",
+          ? "Ответы на вопросы об изысканиях, бурении скважин, канализации, биологических септиках, тепловых насосах и стоимости."
+          : "Answers about ground investigation, water wells, sewerage, biological septic systems, heat pumps and project costs.",
     privacy:
       c.locale === "lv"
         ? "GEOLOGS.LV pieteikumu datu apstrādes un privātuma informācija."
