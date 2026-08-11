@@ -43,11 +43,6 @@ export function HomePage({ c }: { c: SiteContent }) {
           }
         />
         <div className="hero__overlay" />
-        <div className="hero__water-drops" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-        </div>
         <div className="container hero__content">
           <div className="eyebrow eyebrow--light">
             <span />

@@ -383,41 +383,6 @@ textarea {
     linear-gradient(90deg, rgba(3, 29, 48, 0.94) 0%, rgba(6, 63, 103, 0.68) 45%, rgba(9, 121, 184, 0.06) 82%),
     linear-gradient(0deg, rgba(3, 34, 55, 0.54), transparent 45%);
 }
-.hero__water-drops {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-.hero__water-drops span {
-  position: absolute;
-  display: block;
-  width: 90px;
-  height: 90px;
-  border: 1px solid rgba(189, 238, 255, 0.5);
-  border-radius: 68% 32% 66% 34%;
-  background: rgba(70, 205, 244, 0.1);
-  transform: rotate(45deg);
-  backdrop-filter: blur(1px);
-}
-.hero__water-drops span:nth-child(1) {
-  right: 7%;
-  top: 15%;
-  width: 150px;
-  height: 150px;
-}
-.hero__water-drops span:nth-child(2) {
-  right: 27%;
-  top: 61%;
-  width: 48px;
-  height: 48px;
-}
-.hero__water-drops span:nth-child(3) {
-  right: 3%;
-  bottom: 14%;
-  width: 34px;
-  height: 34px;
-}
 .hero__content {
   position: relative;
   z-index: 2;
@@ -1973,16 +1938,6 @@ textarea {
 }
 
 @media (max-width: 760px) {
-  .hero__water-drops span:nth-child(2),
-  .hero__water-drops span:nth-child(3) {
-    display: none;
-  }
-  .hero__water-drops span:nth-child(1) {
-    right: -55px;
-    top: 12%;
-    width: 115px;
-    height: 115px;
-  }
   .container {
     width: min(100% - 28px, 1180px);
   }
