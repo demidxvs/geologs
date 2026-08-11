@@ -40,9 +40,9 @@ export const content: Record<Locale, SiteContent> = {
       close: "Aizvērt izvēlni",
     },
     hero: {
-      eyebrow: "Ģeoloģija · Urbumi · Enerģija",
-      title: "Urbumu urbšana. Tīrs ūdens. Efektīvs siltums.",
-      lead: "Vienota komanda izpētei, ūdensapgādei, kanalizācijai un ģeotermālajiem risinājumiem — no zemes analīzes līdz gatavai inženiersistēmai.",
+      eyebrow: "Ģeoloģija · Urbumi · Santehnika",
+      title: "Urbumu urbšana. Tīrs ūdens. Santehnikas darbi.",
+      lead: "Vienota komanda izpētei, urbumu izbūvei, kanalizācijai un santehnikas darbiem — no zemes analīzes līdz gatavai inženiersistēmai.",
       imageNote: "Foto vietturis — pievienot reālu GEOLOGS.LV objekta foto",
     },
     directions: {
@@ -288,9 +288,9 @@ content.ru = {
     close: "Закрыть меню",
   },
   hero: {
-    eyebrow: "Геология · Скважины · Энергия",
-    title: "БУРЕНИЕ СКВАЖИН. Чистая вода. Эффективное тепло.",
-    lead: "Единая команда для изысканий, водоснабжения, канализации и геотермальных решений — от анализа участка до готовой инженерной системы.",
+    eyebrow: "Геология · Скважины · Сантехника",
+    title: "БУРЕНИЕ СКВАЖИН. Чистая вода. Сантехнические работы.",
+    lead: "Единая команда для изысканий, бурения скважин, канализации и сантехнических работ — от анализа участка до готовой инженерной системы.",
     imageNote: "Место для реальной фотографии объекта GEOLOGS.LV",
   },
   directions: {
@@ -483,9 +483,9 @@ content.en = {
     close: "Close menu",
   },
   hero: {
-    eyebrow: "Geology · Wells · Energy",
-    title: "Well drilling. Clean water. Efficient heat.",
-    lead: "One team for site investigation, water supply, sewerage and geothermal systems — from ground analysis to a commissioned engineering solution.",
+    eyebrow: "Geology · Wells · Plumbing",
+    title: "Well drilling. Clean water. Plumbing works.",
+    lead: "One team for site investigation, well drilling, sewerage and plumbing works — from ground analysis to a commissioned engineering solution.",
     imageNote: "Placeholder for a real GEOLOGS.LV project photo",
   },
   directions: {

@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --ink: #0b304a;
-  --ink-2: #154968;
-  --paper: #f2f8fc;
+  --ink: #072b45;
+  --ink-2: #0a4a78;
+  --paper: #f5fbff;
   --white: #fff;
-  --muted: #60798b;
-  --line: #d5e5ef;
-  --energy: #58cbe7;
-  --water: #2f83c2;
-  --earth: #7ab6d5;
+  --muted: #52748a;
+  --line: #d8ecf7;
+  --energy: #28c7ef;
+  --water: #148bd1;
+  --earth: #72d4f0;
 }
 
 * {
@@ -69,8 +69,8 @@ textarea {
 }
 
 .topline {
-  background: #08263a;
-  color: #bed9e8;
+  background: #062943;
+  color: #cdeeff;
   font-size: 12px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -222,7 +222,7 @@ textarea {
 }
 .mega-menu__label {
   font-size: 10px;
-  color: #7d9290;
+  color: #6f8da1;
 }
 .mega-menu__featured {
   background: var(--ink);
@@ -364,7 +364,7 @@ textarea {
   padding-left: 58%;
   border: 0;
   background:
-    linear-gradient(90deg, #0b304a 0%, #154968 48%, rgba(29, 101, 146, 0.8) 100%),
+    linear-gradient(90deg, #072b45 0%, #0a4a78 48%, rgba(20, 139, 209, 0.8) 100%),
     repeating-linear-gradient(135deg, transparent 0 24px, rgba(255, 255, 255, 0.04) 24px 25px);
 }
 .photo-placeholder--hero .photo-placeholder__image {
@@ -380,8 +380,8 @@ textarea {
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(5, 29, 47, 0.95) 0%, rgba(8, 47, 74, 0.72) 45%, rgba(8, 47, 74, 0.08) 82%),
-    linear-gradient(0deg, rgba(5, 29, 47, 0.58), transparent 45%);
+    linear-gradient(90deg, rgba(3, 29, 48, 0.94) 0%, rgba(6, 63, 103, 0.68) 45%, rgba(9, 121, 184, 0.06) 82%),
+    linear-gradient(0deg, rgba(3, 34, 55, 0.54), transparent 45%);
 }
 .hero__water-drops {
   position: absolute;
@@ -394,9 +394,9 @@ textarea {
   display: block;
   width: 90px;
   height: 90px;
-  border: 1px solid rgba(160, 226, 242, 0.36);
+  border: 1px solid rgba(189, 238, 255, 0.5);
   border-radius: 68% 32% 66% 34%;
-  background: rgba(88, 203, 231, 0.07);
+  background: rgba(70, 205, 244, 0.1);
   transform: rotate(45deg);
   backdrop-filter: blur(1px);
 }
@@ -532,6 +532,116 @@ textarea {
   padding: 0 8px;
 }
 
+.water-flow {
+  position: relative;
+  height: 88px;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 18% 30%, rgba(255, 255, 255, 0.78) 0 2px, transparent 3px),
+    radial-gradient(circle at 72% 70%, rgba(255, 255, 255, 0.48) 0 3px, transparent 4px),
+    linear-gradient(105deg, #087fc8 0%, #20b8ec 42%, #62d9f7 67%, #1498dc 100%);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.45), inset 0 -14px 28px rgba(0, 91, 164, 0.13);
+}
+.water-flow::before,
+.water-flow::after {
+  content: "";
+  position: absolute;
+  inset: 0 -18%;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse at 50% 145%,
+    transparent 0 23px,
+    rgba(255, 255, 255, 0.34) 24px 26px,
+    transparent 27px 49px
+  );
+  transform: translateX(-4%);
+  animation: water-current 9s linear infinite;
+}
+.water-flow::after {
+  inset-block: 22px 0;
+  opacity: 0.52;
+  animation-duration: 13s;
+  animation-direction: reverse;
+}
+.water-flow__stream {
+  position: absolute;
+  left: -12%;
+  width: 124%;
+  height: 1px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.76), transparent 78%);
+  filter: drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
+  animation: water-glint 5.5s ease-in-out infinite;
+}
+.water-flow__stream--one {
+  top: 20px;
+}
+.water-flow__stream--two {
+  top: 45px;
+  animation-delay: -1.8s;
+}
+.water-flow__stream--three {
+  top: 68px;
+  animation-delay: -3.6s;
+}
+.water-flow__bubble {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  animation: water-bubble 7s linear infinite;
+}
+.water-flow__bubble--one {
+  left: 16%;
+  bottom: 12px;
+}
+.water-flow__bubble--two {
+  left: 51%;
+  bottom: 28px;
+  width: 11px;
+  height: 11px;
+  animation-delay: -2.6s;
+}
+.water-flow__bubble--three {
+  left: 82%;
+  bottom: 8px;
+  width: 5px;
+  height: 5px;
+  animation-delay: -4.4s;
+}
+@keyframes water-current {
+  to {
+    transform: translateX(16%);
+  }
+}
+@keyframes water-glint {
+  0%,
+  100% {
+    transform: translateX(-8%) scaleX(0.82);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateX(9%) scaleX(1.08);
+    opacity: 0.9;
+  }
+}
+@keyframes water-bubble {
+  0% {
+    transform: translate(-30px, 18px) scale(0.7);
+    opacity: 0;
+  }
+  18%,
+  76% {
+    opacity: 0.86;
+  }
+  100% {
+    transform: translate(160px, -58px) scale(1.18);
+    opacity: 0;
+  }
+}
+
 .section {
   padding: 108px 0;
 }
@@ -551,7 +661,7 @@ textarea {
   position: absolute;
   width: 210px;
   height: 210px;
-  border: 2px solid rgba(47, 131, 194, 0.1);
+  border: 2px solid rgba(20, 139, 209, 0.11);
   border-radius: 68% 32% 66% 34%;
   transform: rotate(45deg);
   pointer-events: none;
@@ -565,7 +675,7 @@ textarea {
   bottom: 55px;
   width: 250px;
   height: 250px;
-  background: rgba(88, 203, 231, 0.035);
+  background: rgba(40, 199, 239, 0.04);
 }
 .section--mineral {
   background: var(--paper);
@@ -642,7 +752,7 @@ textarea {
   position: absolute;
   right: 28px;
   top: 25px;
-  color: #8ca4b4;
+  color: #7294aa;
   font-size: 12px;
 }
 .direction-card > svg {
@@ -724,7 +834,7 @@ textarea {
 }
 .service-card__top span,
 .service-card small {
-  color: #829aaa;
+  color: #6f92aa;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -743,12 +853,12 @@ textarea {
 .benefit-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #315a74;
+  border-top: 1px solid #2d668b;
 }
 .benefit-grid article {
   min-height: 320px;
   padding: 42px 38px;
-  border-right: 1px solid #315a74;
+  border-right: 1px solid #2d668b;
 }
 .benefit-grid article:last-child {
   border-right: 0;
@@ -775,7 +885,7 @@ textarea {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   margin-top: 55px;
-  border: 1px solid #315a74;
+  border: 1px solid #2d668b;
 }
 .fact-strip div {
   min-height: 130px;
@@ -783,7 +893,7 @@ textarea {
   display: flex;
   align-items: center;
   gap: 20px;
-  border-right: 1px solid #315a74;
+  border-right: 1px solid #2d668b;
 }
 .fact-strip div:last-child {
   border: 0;
@@ -888,7 +998,7 @@ textarea {
   align-content: center;
   gap: 10px;
   color: rgba(255, 255, 255, 0.74);
-  background: linear-gradient(145deg, #4f9bc5, #154968);
+  background: linear-gradient(145deg, #38bce8, #0a4a78);
 }
 .project-card__visual--2 {
   background: linear-gradient(145deg, #79bddc, #225f87);
@@ -908,7 +1018,7 @@ textarea {
 }
 .project-card__body > span,
 .project-card__body small {
-  color: #718582;
+  color: #5c7c91;
   font-size: 11px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -985,7 +1095,7 @@ textarea {
 }
 .section--dark .faq-list,
 .section--dark .faq-item {
-  border-color: #315a74;
+  border-color: #2d668b;
 }
 .section--dark .faq-answer p {
   color: #b7d3e2;
@@ -1084,7 +1194,7 @@ textarea {
   position: relative;
   padding: 38px;
   color: white;
-  background: #285f82;
+  background: #126fa9;
 }
 .category--1 .category__head {
   background: #205d88;
@@ -1093,7 +1203,7 @@ textarea {
   background: #257ca8;
 }
 .category--3 .category__head {
-  background: #164e70;
+  background: #0b5687;
 }
 .category--4 .category__head {
   background: #467f9f;
@@ -1135,13 +1245,13 @@ textarea {
   line-height: 1.55;
 }
 .service-hero--energy {
-  background: #164e70;
+  background: #0b5687;
 }
 .service-hero--water {
   background: #174f76;
 }
 .service-hero--earth {
-  background: #285f82;
+  background: #126fa9;
 }
 .service-hero__grid {
   display: grid;
@@ -1203,7 +1313,7 @@ textarea {
   flex-direction: column;
 }
 .related-grid span {
-  color: #718582;
+  color: #5c7c91;
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -1267,7 +1377,7 @@ textarea {
   border-width: 0 1px 1px 0;
 }
 .project-detail-grid span {
-  color: #718582;
+  color: #5c7c91;
   font-size: 11px;
   text-transform: uppercase;
 }
@@ -1496,7 +1606,7 @@ textarea {
   left: -10000px;
 }
 .form-note {
-  color: #7d93a2;
+  color: #69899e;
   font-size: 10px;
 }
 .form-success {
@@ -1899,8 +2009,8 @@ textarea {
   }
   .hero__overlay {
     background:
-      linear-gradient(90deg, rgba(7, 28, 33, 0.92), rgba(7, 28, 33, 0.55)),
-      linear-gradient(0deg, rgba(7, 28, 33, 0.78), transparent 45%);
+      linear-gradient(90deg, rgba(3, 31, 51, 0.92), rgba(5, 70, 113, 0.52)),
+      linear-gradient(0deg, rgba(3, 38, 62, 0.76), transparent 45%);
   }
   .hero__content {
     padding-top: 85px;
@@ -1976,7 +2086,7 @@ textarea {
   .benefit-grid article,
   .fact-strip div {
     border-right: 0;
-    border-bottom: 1px solid #315a74;
+    border-bottom: 1px solid #2d668b;
   }
   .service-grid {
     grid-template-columns: 1fr;

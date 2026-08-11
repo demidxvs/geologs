@@ -98,6 +98,25 @@ export function HomePage({ c }: { c: SiteContent }) {
         </div>
       </section>
 
+      <div
+        className="water-flow"
+        role="img"
+        aria-label={
+          c.locale === "lv"
+            ? "Tīra tekoša ūdens plūsma"
+            : c.locale === "ru"
+              ? "Поток чистой текущей воды"
+              : "A stream of clean running water"
+        }
+      >
+        <span className="water-flow__stream water-flow__stream--one" />
+        <span className="water-flow__stream water-flow__stream--two" />
+        <span className="water-flow__stream water-flow__stream--three" />
+        <span className="water-flow__bubble water-flow__bubble--one" />
+        <span className="water-flow__bubble water-flow__bubble--two" />
+        <span className="water-flow__bubble water-flow__bubble--three" />
+      </div>
+
       <section className="section section--intro">
         <div className="container">
           <div className="section-heading section-heading--split">
